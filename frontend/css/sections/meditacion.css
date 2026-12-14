@@ -1,0 +1,85 @@
+/* Estilos para la sección de Meditación */
+.meditation-step {
+    display: none;
+}
+.meditation-step.active {
+    display: block;
+}
+
+.audio-option {
+    transition: all 0.3s ease;
+}
+.audio-option:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(168, 85, 247, 0.3);
+}
+.audio-option.active {
+    background-color: rgba(168, 85, 247, 0.3);
+    border-color: #a855f7;
+}
+
+.breathing-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.7) 0%, rgba(168, 85, 247, 0.2) 70%);
+    margin: 0 auto;
+    /* La transición ahora se controla por JS */
+}
+
+.breathing-circle.inhale {
+    transform: scale(1.5);
+}
+
+.breathing-circle.exhale {
+    transform: scale(1);
+}
+
+.progress-bar {
+    height: 6px;
+    background-color: rgba(168, 85, 247, 0.3);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 80px; /* Baja la barra de progreso y los controles */
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #a855f7;
+    border-radius: 3px;
+    width: 0%;
+    transition: width 1s linear;
+}
+
+#meditation-overlay {
+    transition: opacity 0.5s ease-in-out;
+}
+
+#meditacion-session-container {
+    max-width: 400px; /* Más estrecho para ser más vertical */
+    width: 90%;
+    min-height: 550px; /* Mayor altura para el contenedor */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Hacer el círculo de respiración más grande en el modo overlay */
+#meditation-overlay .breathing-circle {
+    width: 150px;
+    height: 150px;
+}
+
+/* Fondos dinámicos para la meditación */
+body.meditation-nature #meditacion-bg {
+    background-image: url('../../images/Lago.jpg');
+}
+body.meditation-ocean #meditacion-bg {
+    background-image: url('../../images/Mar.jpg');
+}
+body.meditation-singing-bowl #meditacion-bg {
+    background-image: url('../../images/Cuenco.jpg');
+}
+body.meditation-binaural #meditacion-bg {
+    background-image: url('../../images/Binaural.jpg');
+}

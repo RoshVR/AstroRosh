@@ -1,0 +1,30 @@
+# Framework Web
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+
+# Base de Datos
+psycopg2-binary>=2.9.9
+sqlalchemy>=2.0.25
+alembic>=1.13.1
+
+# Validación y Configuración
+pydantic>=2.5.3
+pydantic-settings>=2.1.0
+python-dotenv>=1.0.1
+
+# Utilidades
+python-multipart>=0.0.6
+
+# Astrología (FASE 2) ✅
+pyswisseph>=2.10.3.2
+kerykeion>=5.7.1
+geopy>=2.4.1
+timezonefinder>=8.2.1
+pytz>=2025.2
+
+# IA (FASE 4) ✅
+openai>=1.54.0
+
+# Autenticación (para FASE 6)
+# passlib[bcrypt]==1.7.4
+# python-jose[cryptography]==3.3.0

@@ -1,0 +1,71 @@
+/* Estilos para el Tarot Interactivo */
+#tarot-deck-interactive {
+    position: relative;
+    width: 100%;
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+.interactive-card-container {
+    position: absolute;
+    width: 120px;
+    height: 210px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease-out;
+}
+.interactive-card-container:hover {
+    transform: translateY(-20px) scale(1.05);
+}
+.interactive-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 2px solid #a855f7;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.card-back {
+    background-color: #1c1917;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.card-front {
+    transform: rotateY(180deg);
+    background-color: #1e1b4b;
+}
+.interactive-card-container.selected {
+    transform: translateY(-40px) scale(1.1) rotateY(180deg);
+    z-index: 100;
+    cursor: default;
+}
+.interactive-card-container.selected:hover {
+     transform: translateY(-40px) scale(1.1) rotateY(180deg);
+}
+
+/* Estilos para las cartas extendidas con efecto hover */
+.spread-card {
+    transition: transform 0.3s ease, z-index 0.3s ease;
+}
+.spread-card:hover {
+    transform: translateY(-30px) scale(1.05);
+    z-index: 50;
+}
+
+/* Estilos para la Biblioteca de Cartas */
+.library-card {
+    transition: transform 0.3s ease-in-out;
+}
+.library-card:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* Estilos para el Modal */
+#card-modal {
+    transition: opacity 0.3s ease-in-out;
+}

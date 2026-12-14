@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Pruebas - AstroRosh V3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        button.success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .status {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .status.loading {
+            border-color: #ffd700;
+            background: #fffdf0;
+        }
+
+        .status.success {
+            border-color: #4caf50;
+            background: #f1f8f4;
+        }
+
+        .status.error {
+            border-color: #f44336;
+            background: #fff5f5;
+        }
+
+        .result {
+            max-height: 600px;
+            overflow-y: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border: 1px solid #e0e0e0;
+        }
+
+        .icon {
+            font-size: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .stat-card .number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-card .label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .api-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .api-status.configured {
+            background: #4caf50;
+            color: white;
+        }
+
+        .api-status.not-configured {
+            background: #f44336;
+            color: white;
+        }
+
+        .card-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .tarot-card {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: transform 0.3s;
+        }
+
+        .tarot-card:hover {
+            transform: scale(1.05);
+        }
+
+        .tarot-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .tarot-card .name {
+            font-weight: 600;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        .tarot-card .position {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 Panel de Pruebas AstroRosh V3 🌟</h1>
+        <p class="subtitle">Prueba todas las funcionalidades de tu sistema mágico</p>
+
+        <!-- SECCIÓN: ESTADO DEL SISTEMA -->
+        <div class="section">
+            <h2><span class="icon">🔧</span> Estado del Sistema</h2>
+            <div class="button-group">
+                <button onclick="checkHealth()">Verificar Estado</button>
+                <button onclick="checkDatabase()">Verificar Base de Datos</button>
+                <button onclick="openSwagger()" class="success">Abrir Swagger Docs</button>
+            </div>
+            <div id="systemStatus"></div>
+        </div>
+
+        <!-- SECCIÓN: CHAT IA -->
+        <div class="section">
+            <h2><span class="icon">💬</span> Chat con IA</h2>
+            <div class="input-group">
+                <label>Tu mensaje:</label>
+                <textarea id="chatMessage" rows="3" placeholder="Escribe tu pregunta aquí..."></textarea>
+            </div>
+            <div class="button-group">
+                <button onclick="sendChatMessage()">Enviar Mensaje</button>
+                <button onclick="testPredefinedChat('hola')" class="secondary">Prueba: Saludo</button>
+                <button onclick="testPredefinedChat('tarot')" class="secondary">Prueba: Sobre Tarot</button>
+                <button onclick="testPredefinedChat('astro')" class="secondary">Prueba: Sobre Astrología</button>
+            </div>
+            <div id="chatResult"></div>
+        </div>
+
+        <!-- SECCIÓN: TAROT -->
+        <div class="section">
+            <h2><span class="icon">🃏</span> Lecturas de Tarot</h2>
+            
+            <div class="input-group">
+                <label>Tipo de carta:</label>
+                <select id="tipoCartaTarot">
+                    <option value="todos">Todas las cartas</option>
+                    <option value="mayores">Solo Arcanos Mayores</option>
+                    <option value="copas">Solo Copas</option>
+                    <option value="espadas">Solo Espadas</option>
+                    <option value="bastos">Solo Bastos</option>
+                    <option value="oros">Solo Oros</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Tu pregunta (para lecturas de 3 cartas y Cruz Celta):</label>
+                <input type="text" id="preguntaTarot" placeholder="¿Cuál es tu pregunta?">
+            </div>
+
+            <div class="button-group">
+                <button onclick="getDailyCard()">🌅 Carta del Día</button>
+                <button onclick="getThreeCardReading()">🔮 Lectura de 3 Cartas</button>
+                <button onclick="getCelticCross()">⭐ Cruz Celta (10 cartas)</button>
+                <button onclick="interpretTarot()" class="success">🤖 Interpretar con IA</button>
+            </div>
+
+            <div class="button-group">
+                <button onclick="searchCards('emperador')" class="secondary">Buscar: Emperador</button>
+                <button onclick="searchCards('amor')" class="secondary">Buscar: Amor</button>
+                <button onclick="searchCards('espadas')" class="secondary">Buscar: Espadas</button>
+            </div>
+
+            <div id="tarotResult"></div>
+        </div>
+
+        <!-- SECCIÓN: ASTROLOGÍA -->
+        <div class="section">
+            <h2><span class="icon">⭐</span> Carta Natal y Astrología</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="input-group">
+                    <label>Nombre:</label>
+                    <input type="text" id="nombre" value="María Pérez">
+                </div>
+                <div class="input-group">
+                    <label>Fecha de Nacimiento:</label>
+                    <input type="date" id="fechaNacimiento" value="1995-06-15">
+                </div>
+                <div class="input-group">
+                    <label>Hora de Nacimiento:</label>
+                    <input type="time" id="horaNacimiento" value="14:30">
+                </div>
+                <div class="input-group">
+                    <label>Lugar de Nacimiento:</label>
+                    <input type="text" id="lugarNacimiento" value="Ciudad de México, México">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button onclick="calculateNatalChart()">📊 Calcular Carta Natal</button>
+                <button onclick="interpretNatalChart()" class="success">🤖 Interpretar con IA</button>
+                <button onclick="getHouses()" class="secondary">🏠 Ver Casas</button>
+                <button onclick="getPlanets()" class="secondary">🪐 Ver Planetas</button>
+                <button onclick="getAspects()" class="secondary">🔗 Ver Aspectos</button>
+            </div>
+
+            <div id="astroResult"></div>
+        </div>
+
+        <!-- SECCIÓN: BÚSQUEDA Y EXPLORACIÓN -->
+        <div class="section">
+            <h2><span class="icon">🔍</span> Explorar Base de Datos</h2>
+            <div class="button-group">
+                <button onclick="getAllCards()">Ver Todas las Cartas (78)</button>
+                <button onclick="getCardsByType('mayores')">Ver Arcanos Mayores</button>
+                <button onclick="getCardsByType('copas')">Ver Copas</button>
+                <button onclick="getCardsByType('espadas')">Ver Espadas</button>
+                <button onclick="getCardsByType('bastos')">Ver Bastos</button>
+                <button onclick="getCardsByType('oros')">Ver Oros</button>
+            </div>
+            <div id="exploreResult"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let lastReadingData = null;
+        let lastNatalChartData = null;
+
+        // UTILIDADES
+        function showLoading(elementId) {
+            document.getElementById(elementId).innerHTML = `
+                <div class="status loading">
+                    <span class="spinner"></span> Cargando...
+                </div>
+            `;
+        }
+
+        function showSuccess(elementId, message) {
+            document.getElementById(elementId).innerHTML = `
+                <div class="status success">
+                    ✅ ${message}
+                </div>
+            `;
+        }
+
+        function showError(elementId, message) {
+            document.getElementById(elementId).innerHTML = `
+                <div class="status error">
+                    ❌ Error: ${message}
+                </div>
+            `;
+        }
+
+        function showResult(elementId, data) {
+            document.getElementById(elementId).innerHTML = `
+                <div class="result">${JSON.stringify(data, null, 2)}</div>
+            `;
+        }
+
+        // ESTADO DEL SISTEMA
+        async function checkHealth() {
+            showLoading('systemStatus');
+            try {
+                const response = await fetch(`${API_URL}/api/chat/health`);
+                const data = await response.json();
+                
+                let statusHTML = `
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="number">${data.status === 'healthy' ? '✅' : '❌'}</div>
+                            <div class="label">Estado del Servidor</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">
+                                <span class="api-status ${data.api_configured ? 'configured' : 'not-configured'}">
+                                    ${data.api_configured ? 'CONFIGURADA' : 'NO CONFIGURADA'}
+                                </span>
+                            </div>
+                            <div class="label">API de OpenAI</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">${data.model || 'N/A'}</div>
+                            <div class="label">Modelo de IA</div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('systemStatus').innerHTML = statusHTML;
+            } catch (error) {
+                showError('systemStatus', 'No se pudo conectar al servidor. ¿Está corriendo?');
+            }
+        }
+
+        async function checkDatabase() {
+            showLoading('systemStatus');
+            try {
+                const [tarotStats, astroData] = await Promise.all([
+                    fetch(`${API_URL}/api/tarot/stats`).then(r => r.json()),
+                    fetch(`${API_URL}/api/astro/planetas`).then(r => r.json())
+                ]);
+                
+                let statusHTML = `
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="number">${tarotStats.total_cartas || 0}</div>
+                            <div class="label">Cartas de Tarot</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">${astroData.length || 0}</div>
+                            <div class="label">Cuerpos Celestes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">${(tarotStats.total_cartas || 0) + (astroData.length || 0) * 11}</div>
+                            <div class="label">Total Registros</div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('systemStatus').innerHTML = statusHTML;
+            } catch (error) {
+                showError('systemStatus', 'Error al consultar la base de datos');
+            }
+        }
+
+        function openSwagger() {
+            window.open(`${API_URL}/docs`, '_blank');
+        }
+
+        // CHAT IA
+        async function sendChatMessage() {
+            const message = document.getElementById('chatMessage').value.trim();
+            if (!message) {
+                alert('Por favor escribe un mensaje');
+                return;
+            }
+
+            showLoading('chatResult');
+            try {
+                const response = await fetch(`${API_URL}/api/chat/message`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('chatResult').innerHTML = `
+                        <div class="status success">
+                            <h3>🤖 Respuesta de la IA:</h3>
+                            <p style="margin-top: 10px; line-height: 1.8; white-space: pre-wrap;">
+                                ${data.response}
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    showError('chatResult', data.detail || 'Error al enviar mensaje');
+                }
+            } catch (error) {
+                showError('chatResult', error.message);
+            }
+        }
+
+        async function testPredefinedChat(type) {
+            const messages = {
+                'hola': 'Hola, ¿qué puedes hacer por mí?',
+                'tarot': '¿Qué significa el arcano El Mago?',
+                'astro': 'Tengo el Sol en Aries en casa 10, ¿qué significa?'
+            };
+            
+            document.getElementById('chatMessage').value = messages[type];
+            await sendChatMessage();
+        }
+
+        // TAROT
+        async function getDailyCard() {
+            const tipo = document.getElementById('tipoCartaTarot').value;
+            showLoading('tarotResult');
+            
+            try {
+                const response = await fetch(`${API_URL}/api/tarot/reading/daily`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tipo_carta: tipo })
+                });
+                
+                const data = await response.json();
+                lastReadingData = { cartas: [data.carta], pregunta: "Carta del día", tipo_lectura: "diaria" };
+                
+                displayCard(data.carta, 'tarotResult', data.mensaje);
+            } catch (error) {
+                showError('tarotResult', error.message);
+            }
+        }
+
+        async function getThreeCardReading() {
+            const pregunta = document.getElementById('preguntaTarot').value || "¿Qué me depara el futuro?";
+            const tipo = document.getElementById('tipoCartaTarot').value;
+            showLoading('tarotResult');
+            
+            try {
+                const response = await fetch(`${API_URL}/api/tarot/reading/three-cards`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ pregunta, tipo_carta: tipo })
+                });
+                
+                const data = await response.json();
+                lastReadingData = { cartas: data.cartas, pregunta: data.pregunta, tipo_lectura: "tres_cartas" };
+                
+                displayMultipleCards(data.cartas, 'tarotResult', `Pregunta: ${data.pregunta}`);
+            } catch (error) {
+                showError('tarotResult', error.message);
+            }
+        }
+
+        async function getCelticCross() {
+            const pregunta = document.getElementById('preguntaTarot').value || "¿Cuál es mi camino?";
+            const tipo = document.getElementById('tipoCartaTarot').value;
+            showLoading('tarotResult');
+            
+            try {
+                const response = await fetch(`${API_URL}/api/tarot/reading/celtic-cross`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ pregunta, tipo_carta: tipo })
+                });
+                
+                const data = await response.json();
+                lastReadingData = { cartas: data.cartas, pregunta: data.pregunta, tipo_lectura: "cruz_celta" };
+                
+                displayMultipleCards(data.cartas, 'tarotResult', `Pregunta: ${data.pregunta}`);
+            } catch (error) {
+                showError('tarotResult', error.message);
+            }
+        }
+
+        async function interpretTarot() {
+            if (!lastReadingData) {
+                alert('Primero realiza una lectura de tarot');
+                return;
+            }
+
+            showLoading('tarotResult');
+            try {
+                const response = await fetch(`${API_URL}/api/chat/interpret/tarot`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(lastReadingData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('tarotResult').innerHTML = `
+                        <div class="status success">
+                            <h3>🤖 Interpretación de la IA:</h3>
+                            <p style="margin-top: 10px; line-height: 1.8; white-space: pre-wrap;">
+                                ${data.interpretacion}
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    showError('tarotResult', data.detail || 'Error al interpretar');
+                }
+            } catch (error) {
+                showError('tarotResult', error.message);
+            }
+        }
+
+        async function searchCards(query) {
+            showLoading('tarotResult');
+            try {
+                const response = await fetch(`${API_URL}/api/tarot/search?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                
+                let html = `
+                    <div class="status success">
+                        <h3>🔍 Resultados de búsqueda: "${query}"</h3>
+                        <p>Encontradas ${data.total_resultados} cartas</p>
+                    </div>
+                `;
+                
+                if (data.cartas && data.cartas.length > 0) {
+                    html += '<div class="card-display">';
+                    data.cartas.forEach(carta => {
+                        html += createCardHTML(carta);
+                    });
+                    html += '</div>';
+                }
+                
+                document.getElementById('tarotResult').innerHTML = html;
+            } catch (error) {
+                showError('tarotResult', error.message);
+            }
+        }
+
+        // ASTROLOGÍA
+        async function calculateNatalChart() {
+            showLoading('astroResult');
+            
+            const datos = {
+                nombre: document.getElementById('nombre').value,
+                fecha_nacimiento: document.getElementById('fechaNacimiento').value,
+                hora_nacimiento: document.getElementById('horaNacimiento').value,
+                lugar_nacimiento: document.getElementById('lugarNacimiento').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/api/astro/natal-chart`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+                
+                const data = await response.json();
+                lastNatalChartData = data;
+                
+                displayNatalChart(data, 'astroResult');
+            } catch (error) {
+                showError('astroResult', error.message);
+            }
+        }
+
+        async function interpretNatalChart() {
+            if (!lastNatalChartData) {
+                alert('Primero calcula una carta natal');
+                return;
+            }
+
+            showLoading('astroResult');
+            try {
+                const requestData = {
+                    datos_personales: lastNatalChartData.datos_personales,
+                    planetas: lastNatalChartData.planetas,
+                    aspectos: lastNatalChartData.aspectos,
+                    elementos: lastNatalChartData.elementos,
+                    pregunta: "¿Cuáles son mis principales características según mi carta natal?"
+                };
+
+                const response = await fetch(`${API_URL}/api/chat/interpret/natal-chart`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('astroResult').innerHTML = `
+                        <div class="status success">
+                            <h3>🤖 Interpretación de la IA:</h3>
+                            <p style="margin-top: 10px; line-height: 1.8; white-space: pre-wrap;">
+                                ${data.interpretacion}
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    showError('astroResult', data.detail || 'Error al interpretar');
+                }
+            } catch (error) {
+                showError('astroResult', error.message);
+            }
+        }
+
+        async function getHouses() {
+            showLoading('astroResult');
+            try {
+                const response = await fetch(`${API_URL}/api/astro/casas`);
+                const data = await response.json();
+                showResult('astroResult', data);
+            } catch (error) {
+                showError('astroResult', error.message);
+            }
+        }
+
+        async function getPlanets() {
+            showLoading('astroResult');
+            try {
+                const response = await fetch(`${API_URL}/api/astro/planetas`);
+                const data = await response.json();
+                showResult('astroResult', data);
+            } catch (error) {
+                showError('astroResult', error.message);
+            }
+        }
+
+        async function getAspects() {
+            showLoading('astroResult');
+            try {
+                const response = await fetch(`${API_URL}/api/astro/aspectos`);
+                const data = await response.json();
+                showResult('astroResult', data);
+            } catch (error) {
+                showError('astroResult', error.message);
+            }
+        }
+
+        // EXPLORACIÓN
+        async function getAllCards() {
+            showLoading('exploreResult');
+            try {
+                const response = await fetch(`${API_URL}/api/tarot/cards`);
+                const data = await response.json();
+                
+                let html = `
+                    <div class="status success">
+                        <h3>🃏 Todas las Cartas del Tarot (${data.length})</h3>
+                    </div>
+                    <div class="card-display">
+                `;
+                
+                data.forEach(carta => {
+                    html += createCardHTML(carta);
+                });
+                
+                html += '</div>';
+                document.getElementById('exploreResult').innerHTML = html;
+            } catch (error) {
+                showError('exploreResult', error.message);
+            }
+        }
+
+        async function getCardsByType(tipo) {
+            showLoading('exploreResult');
+            try {
+                const response = await fetch(`${API_URL}/api/tarot/cards/tipo/${tipo}`);
+                const data = await response.json();
+                
+                let html = `
+                    <div class="status success">
+                        <h3>🃏 Cartas de tipo: ${tipo.toUpperCase()} (${data.length})</h3>
+                    </div>
+                    <div class="card-display">
+                `;
+                
+                data.forEach(carta => {
+                    html += createCardHTML(carta);
+                });
+                
+                html += '</div>';
+                document.getElementById('exploreResult').innerHTML = html;
+            } catch (error) {
+                showError('exploreResult', error.message);
+            }
+        }
+
+        // FUNCIONES DE DISPLAY
+        function createCardHTML(carta) {
+            return `
+                <div class="tarot-card">
+                    <div class="name">${carta.nombre}</div>
+                    <div class="position">${carta.posicion || carta.tipo}</div>
+                    <p style="font-size: 11px; color: #666; margin-top: 5px; line-height: 1.4;">
+                        ${carta.significado_general ? carta.significado_general.substring(0, 100) + '...' : ''}
+                    </p>
+                </div>
+            `;
+        }
+
+        function displayCard(carta, elementId, mensaje) {
+            document.getElementById(elementId).innerHTML = `
+                <div class="status success">
+                    <h3>🃏 ${carta.nombre}</h3>
+                    ${mensaje ? `<p>${mensaje}</p>` : ''}
+                </div>
+                <div class="result">
+                    <strong>Significado General:</strong>
+                    ${carta.significado_general}
+                    
+                    <strong>Palabras Clave Positivas:</strong> ${carta.palabras_clave_positivas}
+                    <strong>Palabras Clave Negativas:</strong> ${carta.palabras_clave_negativas}
+                    
+                    <strong>Energía del Día:</strong>
+                    ${carta.energia_dia}
+                    
+                    <strong>Mejor Actitud:</strong>
+                    ${carta.mejor_actitud}
+                </div>
+            `;
+        }
+
+        function displayMultipleCards(cartas, elementId, title) {
+            let html = `
+                <div class="status success">
+                    <h3>${title}</h3>
+                </div>
+                <div class="card-display">
+            `;
+            
+            cartas.forEach(carta => {
+                html += createCardHTML(carta);
+            });
+            
+            html += '</div>';
+            document.getElementById(elementId).innerHTML = html;
+        }
+
+        function displayNatalChart(data, elementId) {
+            let html = `
+                <div class="status success">
+                    <h3>⭐ Carta Natal de ${data.datos_personales.nombre}</h3>
+                    <p>Fecha: ${data.datos_personales.fecha_nacimiento} ${data.datos_personales.hora_nacimiento}</p>
+                    <p>Lugar: ${data.datos_personales.lugar_nacimiento}</p>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="number">${data.planetas.Sol.signo}</div>
+                        <div class="label">☀️ Sol</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">${data.planetas.Luna.signo}</div>
+                        <div class="label">🌙 Luna</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">${data.casas['1'].signo}</div>
+                        <div class="label">⬆️ Ascendente</div>
+                    </div>
+                </div>
+                
+                <div class="result">${JSON.stringify(data, null, 2)}</div>
+            `;
+            
+            document.getElementById(elementId).innerHTML = html;
+        }
+
+        // Verificar estado al cargar
+        window.onload = function() {
+            checkHealth();
+        };
+    </script>
+</body>
+</html>

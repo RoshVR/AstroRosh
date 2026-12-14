@@ -1,0 +1,37 @@
+/* Estilos para las Bibliotecas */
+.astro-library-card {
+    transition: transform 0.3s ease-in-out, background-color 0.3s;
+}
+.astro-library-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background-color: rgba(168, 85, 247, 0.1);
+}
+
+/* Estilos para el Modal */
+.modal-container {
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Estilos para el gráfico SVG de la Carta Natal */
+#natal-chart-svg text {
+    font-family: sans-serif;
+    font-size: 14px;
+    fill: #e7e5e4;
+}
+#natal-chart-svg .sign-glyph {
+    font-size: 18px;
+    fill: #a78bfa; /* purple-400 */
+}
+#natal-chart-svg .planet-glyph {
+    font-size: 16px;
+    fill: #facc15; /* yellow-400 */
+}
+
+/* Estilos para el signo zodiacal actual */
+.zodiac-banner {
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.3), rgba(124, 58, 237, 0.5));
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}

@@ -1,0 +1,27 @@
+# Entornos locales
+.venv/
+venv/
+ENV/
+
+# Configuracion privada
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Bases, logs y archivos temporales
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+.claude/

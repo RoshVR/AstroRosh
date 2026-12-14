@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas de Integración - AstroRosh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-stone-950 text-white p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-bold mb-8 text-purple-400"><i class="fa-solid fa-flask mr-3"></i>Pruebas de Integración - AstroRosh V3</h1>
+        
+        <div class="space-y-6">
+            <!-- Sección de Pruebas -->
+            <div class="bg-stone-900 border border-purple-500 rounded-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-purple-300">Estado del Sistema</h2>
+                <div id="system-status" class="space-y-2">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-spinner fa-spin text-yellow-400"></i>
+                        <span>Verificando conexión con backend...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pruebas de Astrología -->
+            <div class="bg-stone-900 border border-purple-500 rounded-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-purple-300"><i class="fa-solid fa-moon mr-2"></i>Astrología API</h2>
+                <div class="space-y-3">
+                    <button onclick="testCartaNatal()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
+                        Probar Carta Natal
+                    </button>
+                    <button onclick="testPlanetas()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
+                        Probar Planetas
+                    </button>
+                    <button onclick="testCasas()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
+                        Probar Casas
+                    </button>
+                    <button onclick="testAspectos()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
+                        Probar Aspectos
+                    </button>
+                </div>
+                <div id="astro-results" class="mt-4 p-3 bg-stone-800 rounded text-sm font-mono max-h-96 overflow-auto"></div>
+            </div>
+
+            <!-- Pruebas de Tarot -->
+            <div class="bg-stone-900 border border-purple-500 rounded-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-purple-300"><i class="fa-solid fa-wand-sparkles mr-2"></i>Tarot API</h2>
+                <div class="space-y-3">
+                    <button onclick="testTodasLasCartas()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
+                        Probar Todas las Cartas (78)
+                    </button>
+                    <button onclick="testCartaDelDia()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
+                        Probar Carta del Día
+                    </button>
+                    <button onclick="testCartasPorTipo()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
+                        Probar Cartas por Tipo (Arcanos Mayores)
+                    </button>
+                </div>
+                <div id="tarot-results" class="mt-4 p-3 bg-stone-800 rounded text-sm font-mono max-h-96 overflow-auto"></div>
+            </div>
+
+            <!-- Pruebas de Chat -->
+            <div class="bg-stone-900 border border-purple-500 rounded-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-purple-300"><i class="fa-solid fa-robot mr-2"></i>Chat IA API</h2>
+                <div class="space-y-3">
+                    <button onclick="testChat()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
+                        Probar Chat IA
+                    </button>
+                </div>
+                <div id="chat-results" class="mt-4 p-3 bg-stone-800 rounded text-sm font-mono max-h-96 overflow-auto"></div>
+            </div>
+
+            <!-- Resumen de Resultados -->
+            <div class="bg-stone-900 border border-green-500 rounded-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-green-300"><i class="fa-solid fa-check-circle mr-2"></i>Resumen</h2>
+                <div id="summary" class="space-y-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api-config.js"></script>
+    <script>
+        let testResults = {
+            passed: 0,
+            failed: 0,
+            tests: []
+        };
+
+        function updateSummary() {
+            const summary = document.getElementById('summary');
+            const total = testResults.passed + testResults.failed;
+            const percentage = total > 0 ? ((testResults.passed / total) * 100).toFixed(1) : 0;
+            
+            summary.innerHTML = `
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="bg-green-900/30 border border-green-500 rounded p-3">
+                        <div class="text-3xl font-bold text-green-400">${testResults.passed}</div>
+                        <div class="text-sm">Exitosas</div>
+                    </div>
+                    <div class="bg-rose-900/30 border border-rose-500 rounded p-3">
+                        <div class="text-3xl font-bold text-rose-400">${testResults.failed}</div>
+                        <div class="text-sm">Fallidas</div>
+                    </div>
+                    <div class="bg-purple-900/30 border border-purple-500 rounded p-3">
+                        <div class="text-3xl font-bold text-purple-400">${percentage}%</div>
+                        <div class="text-sm">Éxito</div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    ${testResults.tests.map(test => `
+                        <div class="flex items-center gap-2 text-sm p-2 border-b border-stone-700">
+                            <i class="fa-solid fa-${test.passed ? 'check text-green-400' : 'times text-rose-400'}"></i>
+                            <span>${test.name}</span>
+                            ${test.message ? `<span class="text-stone-500 ml-auto">${test.message}</span>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function logTest(name, passed, message = '') {
+            testResults.tests.push({ name, passed, message });
+            if (passed) testResults.passed++;
+            else testResults.failed++;
+            updateSummary();
+        }
+
+        function showResult(elementId, data, success = true) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<div class="text-${success ? 'green' : 'rose'}-400 mb-2"><i class="fa-solid fa-${success ? 'check' : 'times'}-circle"></i> ${success ? 'Éxito' : 'Error'}</div><pre class="whitespace-pre-wrap">${JSON.stringify(data, null, 2)}</pre>`;
+        }
+
+        // Verificar backend
+        async function checkBackend() {
+            try {
+                const response = await fetch('http://localhost:8000/');
+                if (response.ok) {
+                    document.getElementById('system-status').innerHTML = '<div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-green-400"></i><span>Backend conectado ✓</span></div>';
+                    logTest('Conexión Backend', true);
+                } else {
+                    throw new Error('Backend no responde');
+                }
+            } catch (error) {
+                document.getElementById('system-status').innerHTML = '<div class="flex items-center gap-3"><i class="fa-solid fa-times-circle text-rose-400"></i><span>Backend no conectado ✗</span></div>';
+                logTest('Conexión Backend', false, error.message);
+            }
+        }
+
+        // Pruebas de Astrología
+        async function testCartaNatal() {
+            try {
+                const data = await AstroAPI.calcularCartaNatal('Test User', '1990-01-15', '12:00', 'Madrid, España');
+                showResult('astro-results', data);
+                logTest('Carta Natal', true, `${Object.keys(data.planetas).length} planetas calculados`);
+            } catch (error) {
+                showResult('astro-results', { error: error.message }, false);
+                logTest('Carta Natal', false, error.message);
+            }
+        }
+
+        async function testPlanetas() {
+            try {
+                const data = await AstroAPI.obtenerPlanetas();
+                showResult('astro-results', data);
+                logTest('Planetas', true, `${data.length} planetas obtenidos`);
+            } catch (error) {
+                showResult('astro-results', { error: error.message }, false);
+                logTest('Planetas', false, error.message);
+            }
+        }
+
+        async function testCasas() {
+            try {
+                const data = await AstroAPI.obtenerCasas();
+                showResult('astro-results', data);
+                logTest('Casas', true, `${data.length} casas obtenidas`);
+            } catch (error) {
+                showResult('astro-results', { error: error.message }, false);
+                logTest('Casas', false, error.message);
+            }
+        }
+
+        async function testAspectos() {
+            try {
+                const data = await AstroAPI.obtenerAspectos();
+                showResult('astro-results', data);
+                logTest('Aspectos', true, `${data.length} aspectos obtenidos`);
+            } catch (error) {
+                showResult('astro-results', { error: error.message }, false);
+                logTest('Aspectos', false, error.message);
+            }
+        }
+
+        // Pruebas de Tarot
+        async function testTodasLasCartas() {
+            try {
+                const data = await TarotAPI.obtenerTodasLasCartas();
+                showResult('tarot-results', { total: data.length, primera: data[0], ultima: data[data.length-1] });
+                logTest('Todas las Cartas', true, `${data.length} cartas obtenidas`);
+            } catch (error) {
+                showResult('tarot-results', { error: error.message }, false);
+                logTest('Todas las Cartas', false, error.message);
+            }
+        }
+
+        async function testCartaDelDia() {
+            try {
+                const data = await TarotAPI.obtenerCartaDelDia('copas');
+                showResult('tarot-results', data);
+                logTest('Carta del Día', true, data.nombre);
+            } catch (error) {
+                showResult('tarot-results', { error: error.message }, false);
+                logTest('Carta del Día', false, error.message);
+            }
+        }
+
+        async function testCartasPorTipo() {
+            try {
+                const data = await TarotAPI.obtenerCartasPorTipo('arcano_mayor');
+                showResult('tarot-results', { total: data.length, ejemplos: data.slice(0, 3) });
+                logTest('Cartas por Tipo', true, `${data.length} arcanos mayores`);
+            } catch (error) {
+                showResult('tarot-results', { error: error.message }, false);
+                logTest('Cartas por Tipo', false, error.message);
+            }
+        }
+
+        // Pruebas de Chat
+        async function testChat() {
+            try {
+                const data = await ChatAPI.enviarMensaje('¿Qué significa el Sol en astrología?');
+                showResult('chat-results', data);
+                logTest('Chat IA', true, 'Respuesta recibida');
+            } catch (error) {
+                showResult('chat-results', { error: error.message }, false);
+                logTest('Chat IA', false, error.message);
+            }
+        }
+
+        // Ejecutar verificación inicial
+        checkBackend();
+        updateSummary();
+    </script>
+</body>
+</html>
