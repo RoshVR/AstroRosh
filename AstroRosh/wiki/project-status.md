@@ -79,6 +79,13 @@ Esta nota sintetiza [ASTROROSH_PROJECT.md](../ASTROROSH_PROJECT.md) y funciona c
 - Si una conversación aporta un avance, un bloqueo o una nueva idea importante, refléjalo aquí y en [log.md](../log.md).
 - Mantén esta nota como el resumen maestro, y deriva los detalles a páginas temáticas cuando crezcan.
 
+## Repositorio
+
+- Remoto: `https://github.com/RoshVR/AstroRosh.git`
+- Rama principal: `master`, integrada con la versión actual V3.
+- Rama `legacy-master`: conserva el estado histórico previo del repositorio.
+- Configuración privada: `backend/.env` excluido por Git; usar `backend/.env.example` como plantilla.
+
 ## Relacionado
 
 - [Overview](overview.md)

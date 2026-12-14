@@ -57,6 +57,14 @@
 - **Documentación**: [ASTRO_API_V2_COMPLETADA.md](ASTRO_API_V2_COMPLETADA.md) con ejemplos de uso y comparativa v1 vs v2
 - **Backend status**: ✅ Servidor operacional en http://localhost:8000
 
+## [2026-12-14] deployment | Version V3 publicada en GitHub
+- Se inicializó Git en el workspace y se añadió `https://github.com/RoshVR/AstroRosh.git` como remoto.
+- El repositorio remoto contenía una versión previa distinta; se conservó su historial en la rama `legacy-master`.
+- Se integró la versión actual V3 en `master` mediante un merge con historiales no relacionados.
+- Commits publicados: `6d57dfd` (snapshot V3) y `3fa42db` (integración con la versión anterior).
+- Se añadió `.gitignore` y se excluyó `backend/.env`; el archivo de ejemplo quedó sin credenciales reales.
+- Seguridad pendiente: rotar la API key que estaba almacenada localmente en `backend/.env` antes de reutilizarla.
+
 ## Formato sugerido para nuevas entradas
 - ## [YYYY-MM-DD] ingest | Título de la fuente
 - ## [YYYY-MM-DD] query | Tema o pregunta
